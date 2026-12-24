@@ -6,7 +6,9 @@
         "foo": {
           "$anchor": "foo",
           "$defs": {
-            "bar": { "baz": "quux" }
+            "bar": {
+              "baz": "quux"
+            }
           }
         }
       }
@@ -28,7 +30,7 @@
       "error": true
     },
     {
-      "ref": "http://example.com#foo/$defs/bar",
+      "ref": "http://example.com/#foo#/$defs/bar",
       "error": true
     }
   ]

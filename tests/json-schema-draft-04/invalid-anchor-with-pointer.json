@@ -6,7 +6,9 @@
         "foo": {
           "id": "#foo",
           "definitions": {
-            "bar": { "baz": "quux" }
+            "bar": {
+              "baz": "quux"
+            }
           }
         }
       }
@@ -28,7 +30,7 @@
       "error": true
     },
     {
-      "ref": "http://example.com#foo/definitions/bar",
+      "ref": "http://example.com/#foo#/definitions/bar",
       "error": true
     }
   ]
