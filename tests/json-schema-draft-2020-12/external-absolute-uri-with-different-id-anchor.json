@@ -17,6 +17,16 @@
       "target": {
         "$anchor": "foo",
         "foo": "bar"
+      },
+      "why": {
+        "summary": "Dereferencing a non-canonical retrieval URI with a plain-name fragment resolves the fragment within the retrieved schema resource.",
+        "specifications": [
+          {
+            "name": "draft-bhutton-json-schema-01",
+            "section": "9.2",
+            "link": "https://datatracker.ietf.org/doc/html/draft-bhutton-json-schema-01#section-9.2"
+          }
+        ]
       }
     }
   ]

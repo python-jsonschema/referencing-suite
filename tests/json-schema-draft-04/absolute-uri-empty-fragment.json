@@ -12,6 +12,16 @@
       "target": {
         "id": "http://example.com/foo#",
         "foo": "bar"
+      },
+      "why": {
+        "summary": "A schema identified with a trailing empty fragment identifies the same resource as the URI without a fragment.",
+        "specifications": [
+          {
+            "name": "draft-zyp-json-schema-04",
+            "section": "7.2.2",
+            "link": "https://datatracker.ietf.org/doc/html/draft-zyp-json-schema-04#section-7.2.2"
+          }
+        ]
       }
     }
   ]

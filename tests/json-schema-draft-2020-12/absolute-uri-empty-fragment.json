@@ -12,6 +12,16 @@
       "target": {
         "$id": "http://example.com/foo#",
         "foo": "bar"
+      },
+      "why": {
+        "summary": "Although \"$id\" SHOULD NOT contain an empty fragment, the absolute-URI form MUST be considered the canonical URI regardless of the presence or absence of an empty fragment.",
+        "specifications": [
+          {
+            "name": "draft-bhutton-json-schema-01",
+            "section": "8.2.1",
+            "link": "https://datatracker.ietf.org/doc/html/draft-bhutton-json-schema-01#section-8.2.1"
+          }
+        ]
       }
     }
   ]

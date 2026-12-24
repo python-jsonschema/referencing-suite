@@ -17,6 +17,16 @@
       "target": {
         "id": "#foo",
         "foo": "bar"
+      },
+      "why": {
+        "summary": "Dereferencing a non-canonical retrieval URI with a plain-name fragment resolves the fragment within the retrieved schema resource.",
+        "specifications": [
+          {
+            "name": "draft-zyp-json-schema-04",
+            "section": "7.2.2",
+            "link": "https://datatracker.ietf.org/doc/html/draft-zyp-json-schema-04#section-7.2.2"
+          }
+        ]
       }
     }
   ]

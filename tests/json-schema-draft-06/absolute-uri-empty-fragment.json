@@ -12,6 +12,16 @@
       "target": {
         "$id": "http://example.com/foo#",
         "foo": "bar"
+      },
+      "why": {
+        "summary": "A root schema identified with an empty fragment is equivalent to the same absolute URI without the fragment.",
+        "specifications": [
+          {
+            "name": "draft-wright-json-schema-01",
+            "section": "9.2",
+            "link": "https://datatracker.ietf.org/doc/html/draft-wright-json-schema-01#section-9.2"
+          }
+        ]
       }
     }
   ]
