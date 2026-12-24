@@ -4,7 +4,7 @@
     "http://example.com/": {
       "items": [
         {
-          "id": "http://example.com/oh-hey-an-items",
+          "id": "http://example.com/nested/oh-hey-an-items",
           "properties": {
             "id": {},
             "foo": {
@@ -19,10 +19,36 @@
   "tests": [
     {
       "ref": "http://example.com/#/items/0/properties/foo",
-      "target": { "id": "foo", "bar": "baz" },
+      "target": {
+        "id": "foo",
+        "bar": "baz"
+      },
       "then": {
         "ref": "#",
-        "target": { "id": "foo", "bar": "baz" }
+        "target": {
+          "id": "foo",
+          "bar": "baz"
+        }
+      }
+    },
+    {
+      "ref": "http://example.com/#/items/0/properties/foo",
+      "target": {
+        "id": "foo",
+        "bar": "baz"
+      },
+      "then": {
+        "ref": "oh-hey-an-items",
+        "target": {
+          "id": "http://example.com/nested/oh-hey-an-items",
+          "properties": {
+            "id": {},
+            "foo": {
+              "id": "foo",
+              "bar": "baz"
+            }
+          }
+        }
       }
     }
   ]

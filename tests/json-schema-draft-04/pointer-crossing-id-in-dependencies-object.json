@@ -4,7 +4,7 @@
     "http://example.com/": {
       "dependencies": {
         "foo": {
-          "id": "http://example.com/oh-hey-a-subschema",
+          "id": "http://example.com/nested/oh-hey-a-subschema",
           "definitions": {
             "id": {},
             "foo": {
@@ -19,10 +19,36 @@
   "tests": [
     {
       "ref": "http://example.com/#/dependencies/foo/definitions/foo",
-      "target": { "id": "foo", "bar": "baz" },
+      "target": {
+        "id": "foo",
+        "bar": "baz"
+      },
       "then": {
         "ref": "#",
-        "target": { "id": "foo", "bar": "baz" }
+        "target": {
+          "id": "foo",
+          "bar": "baz"
+        }
+      }
+    },
+    {
+      "ref": "http://example.com/#/dependencies/foo/definitions/foo",
+      "target": {
+        "id": "foo",
+        "bar": "baz"
+      },
+      "then": {
+        "ref": "oh-hey-a-subschema",
+        "target": {
+          "id": "http://example.com/nested/oh-hey-a-subschema",
+          "definitions": {
+            "id": {},
+            "foo": {
+              "id": "foo",
+              "bar": "baz"
+            }
+          }
+        }
       }
     }
   ]
