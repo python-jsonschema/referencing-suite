@@ -22,8 +22,8 @@ def tests(session):
     """
     Run the sanity test suite to check the tests themselves.
     """
-    session.install("jsonschema", "pytest")
-    session.run("pytest", *session.posargs)
+    session.install("jsonschema[format-nongpl]", "pytest")
+    session.run("pytest", *session.posargs, ROOT)
 
 
 @session(tags=["style"])
