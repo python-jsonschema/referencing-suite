@@ -3,9 +3,8 @@ Sanity check the tests in the suite.
 
 To run this, unless you otherwise know what you're doing:
 
-    * install ``pipx`` (see its documentation page)
-    * install nox via ``pipx install nox``
-    * run ``nox`` in the root of this repository
+    * install ``uv`` (see its documentation page)
+    * run ``uvx nox`` in the root of this repository
 """
 
 from pathlib import Path
