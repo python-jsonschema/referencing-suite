@@ -13,18 +13,67 @@
       "oneOf": [true],
       "definitions": {
         "foo": true,
-        "bar": { "$id": "bar" }
+        "bar": {
+          "$id": "bar"
+        }
       },
-      "dependencies": { "foo": true },
-      "patternProperties": { "foo": true },
-      "properties": { "foo": true }
+      "dependencies": {
+        "foo": true
+      },
+      "patternProperties": {
+        "foo": true
+      },
+      "properties": {
+        "foo": true
+      }
+    },
+    "http://example.com/true": true,
+    "http://example.com/false": false,
+    "http://example.com/items-array": {
+      "items": [
+        true,
+        {
+          "$id": "baz"
+        }
+      ]
     }
   },
   "tests": [
     {
       "base_uri": "http://example.com/",
       "ref": "bar",
-      "target": { "$id": "bar" }
+      "target": {
+        "$id": "bar"
+      }
+    },
+    {
+      "base_uri": "http://example.com/items-array",
+      "ref": "baz",
+      "target": {
+        "$id": "baz"
+      }
+    },
+    {
+      "base_uri": "http://example.com/",
+      "ref": "#/definitions/foo",
+      "target": true
+    },
+    {
+      "base_uri": "http://example.com/",
+      "ref": "#/not",
+      "target": false
+    },
+    {
+      "ref": "http://example.com/true",
+      "target": true
+    },
+    {
+      "ref": "http://example.com/false",
+      "target": false
+    },
+    {
+      "ref": "http://example.com/true#/foo",
+      "error": true
     }
   ]
 }
