@@ -1,0 +1,50 @@
+{
+  "$schema": "../../test-schema.json",
+  "registry": {
+    "http://example.com/": {
+      "$defs": {
+        "foo": {
+          "$dynamicAnchor": "foo",
+          "foo": "bar"
+        }
+      }
+    }
+  },
+  "tests": [
+    {
+      "base_uri": "http://example.com/",
+      "ref": "#foo",
+      "target": {
+        "$dynamicAnchor": "foo",
+        "foo": "bar"
+      },
+      "why": {
+        "summary": "\"$dynamicAnchor\" creates a plain-name fragment identifier that can also be referenced statically via \"$ref\".",
+        "specifications": [
+          {
+            "name": "draft-bhutton-json-schema-01",
+            "section": "8.2.2",
+            "link": "https://datatracker.ietf.org/doc/html/draft-bhutton-json-schema-01#section-8.2.2"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "http://example.com/#foo",
+      "target": {
+        "$dynamicAnchor": "foo",
+        "foo": "bar"
+      },
+      "why": {
+        "summary": "\"$dynamicAnchor\" creates a plain-name fragment identifier that can also be referenced statically via \"$ref\".",
+        "specifications": [
+          {
+            "name": "draft-bhutton-json-schema-01",
+            "section": "8.2.2",
+            "link": "https://datatracker.ietf.org/doc/html/draft-bhutton-json-schema-01#section-8.2.2"
+          }
+        ]
+      }
+    }
+  ]
+}

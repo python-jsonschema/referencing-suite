@@ -1,0 +1,103 @@
+{
+  "$schema": "../../test-schema.json",
+  "registry": {
+    "http://example.com/": {
+      "$defs": {
+        "abs": {
+          "$id": "http://example.org/sub",
+          "$anchor": "here",
+          "doc": "abs-both"
+        },
+        "rel": {
+          "$id": "rel",
+          "$anchor": "rel-here",
+          "doc": "rel-both"
+        }
+      }
+    }
+  },
+  "tests": [
+    {
+      "ref": "http://example.org/sub#here",
+      "target": {
+        "$id": "http://example.org/sub",
+        "$anchor": "here",
+        "doc": "abs-both"
+      },
+      "why": {
+        "summary": "An \"$anchor\" on a schema object with \"$id\" attaches to that schema object's canonical URI, not its parent's URI.",
+        "specifications": [
+          {
+            "name": "draft-bhutton-json-schema-01",
+            "section": "8.2.2",
+            "link": "https://datatracker.ietf.org/doc/html/draft-bhutton-json-schema-01#section-8.2.2"
+          }
+        ]
+      }
+    },
+    {
+      "base_uri": "http://example.org/sub",
+      "ref": "#here",
+      "target": {
+        "$id": "http://example.org/sub",
+        "$anchor": "here",
+        "doc": "abs-both"
+      }
+    },
+    {
+      "ref": "http://example.com/#here",
+      "error": true,
+      "why": {
+        "summary": "An \"$anchor\" on a schema object with \"$id\" attaches to that schema object's canonical URI, not its parent's URI.",
+        "specifications": [
+          {
+            "name": "draft-bhutton-json-schema-01",
+            "section": "8.2.2",
+            "link": "https://datatracker.ietf.org/doc/html/draft-bhutton-json-schema-01#section-8.2.2"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "http://example.com/rel#rel-here",
+      "target": {
+        "$id": "rel",
+        "$anchor": "rel-here",
+        "doc": "rel-both"
+      },
+      "why": {
+        "summary": "An \"$anchor\" on a schema object with \"$id\" attaches to that schema object's canonical URI, not its parent's URI.",
+        "specifications": [
+          {
+            "name": "draft-bhutton-json-schema-01",
+            "section": "8.2.2",
+            "link": "https://datatracker.ietf.org/doc/html/draft-bhutton-json-schema-01#section-8.2.2"
+          }
+        ]
+      }
+    },
+    {
+      "base_uri": "http://example.com/rel",
+      "ref": "#rel-here",
+      "target": {
+        "$id": "rel",
+        "$anchor": "rel-here",
+        "doc": "rel-both"
+      }
+    },
+    {
+      "ref": "http://example.com/#rel-here",
+      "error": true,
+      "why": {
+        "summary": "An \"$anchor\" on a schema object with \"$id\" attaches to that schema object's canonical URI, not its parent's URI.",
+        "specifications": [
+          {
+            "name": "draft-bhutton-json-schema-01",
+            "section": "8.2.2",
+            "link": "https://datatracker.ietf.org/doc/html/draft-bhutton-json-schema-01#section-8.2.2"
+          }
+        ]
+      }
+    }
+  ]
+}

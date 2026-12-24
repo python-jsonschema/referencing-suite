@@ -13,6 +13,19 @@
         },
         {
           "$id": "not-ignored-id/foo.json"
+        },
+        {
+          "$ref": "foo.json",
+          "$defs": {
+            "sub": {
+              "$id": "http://example.com/unignored-sub",
+              "sub": true
+            }
+          }
+        },
+        {
+          "$ref": "foo.json",
+          "$anchor": "unignored-anchor"
         }
       ]
     }
@@ -42,6 +55,21 @@
         "target": {
           "$id": "not-ignored-id/foo.json"
         }
+      }
+    },
+    {
+      "ref": "http://example.com/unignored-sub",
+      "target": {
+        "$id": "http://example.com/unignored-sub",
+        "sub": true
+      }
+    },
+    {
+      "base_uri": "http://example.com/",
+      "ref": "#unignored-anchor",
+      "target": {
+        "$ref": "foo.json",
+        "$anchor": "unignored-anchor"
       }
     }
   ]

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../test-schema.json",
+  "registry": {
+    "http://example.com/": {
+      "prefixItems": [
+        {
+          "id": "http://example.com/future-prefixItems",
+          "foo": "bar"
+        }
+      ]
+    }
+  },
+  "tests": [
+    {
+      "ref": "http://example.com/future-prefixItems",
+      "error": true
+    }
+  ]
+}

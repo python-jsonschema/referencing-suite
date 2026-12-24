@@ -6,6 +6,10 @@
         "foo": {
           "$id": "http://example.com/great-scott",
           "foo": "bar"
+        },
+        "bar": {
+          "$id": "#great-scott",
+          "bar": "baz"
         }
       }
     }
@@ -13,6 +17,11 @@
   "tests": [
     {
       "ref": "http://example.com/great-scott",
+      "error": true
+    },
+    {
+      "base_uri": "http://example.com/",
+      "ref": "#great-scott",
       "error": true
     }
   ]

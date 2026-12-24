@@ -13,6 +13,19 @@
         },
         {
           "$id": "ignored-id/foo.json"
+        },
+        {
+          "$ref": "foo.json",
+          "definitions": {
+            "sub": {
+              "$id": "http://example.com/ignored-sub",
+              "sub": true
+            }
+          }
+        },
+        {
+          "$ref": "foo.json",
+          "$id": "#ignored-anchor"
         }
       ]
     }
@@ -34,6 +47,15 @@
           "$id": "foo.json"
         }
       }
+    },
+    {
+      "ref": "http://example.com/ignored-sub",
+      "error": true
+    },
+    {
+      "base_uri": "http://example.com/",
+      "ref": "#ignored-anchor",
+      "error": true
     }
   ]
 }

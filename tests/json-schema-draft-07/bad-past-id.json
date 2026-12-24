@@ -1,0 +1,28 @@
+{
+  "$schema": "../../test-schema.json",
+  "registry": {
+    "http://example.com/": {
+      "definitions": {
+        "foo": {
+          "id": "http://example.com/old-id",
+          "foo": "bar"
+        },
+        "bar": {
+          "id": "#old-anchor",
+          "bar": "baz"
+        }
+      }
+    }
+  },
+  "tests": [
+    {
+      "ref": "http://example.com/old-id",
+      "error": true
+    },
+    {
+      "base_uri": "http://example.com/",
+      "ref": "#old-anchor",
+      "error": true
+    }
+  ]
+}

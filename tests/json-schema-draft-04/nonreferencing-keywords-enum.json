@@ -2,12 +2,23 @@
   "$schema": "../../test-schema.json",
   "registry": {
     "http://example.com/": {
-      "enum": [{ "id": "http://example.com/oh-hey-not-an-id" }]
+      "enum": [
+        {
+          "id": "http://example.com/oh-hey-not-an-id"
+        },
+        {
+          "id": "#oh-hey-not-an-anchor"
+        }
+      ]
     }
   },
   "tests": [
     {
       "ref": "http://example.com/oh-hey-not-an-id",
+      "error": true
+    },
+    {
+      "ref": "http://example.com/#oh-hey-not-an-anchor",
       "error": true
     }
   ]

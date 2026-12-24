@@ -5,12 +5,28 @@
       "unknownKeyword": {
         "$id": "http://example.com/oh-hey-not-a-real-known-id",
         "abc": 123
+      },
+      "unknownKeywordWithAnchor": {
+        "$anchor": "oh-hey-not-an-anchor",
+        "def": 456
+      },
+      "unknownKeywordWithDynamicAnchor": {
+        "$dynamicAnchor": "oh-hey-not-a-dynamic-anchor",
+        "ghi": 789
       }
     }
   },
   "tests": [
     {
       "ref": "http://example.com/oh-hey-not-a-real-known-id",
+      "error": true
+    },
+    {
+      "ref": "http://example.com/#oh-hey-not-an-anchor",
+      "error": true
+    },
+    {
+      "ref": "http://example.com/#oh-hey-not-a-dynamic-anchor",
       "error": true
     }
   ]

@@ -2,12 +2,23 @@
   "$schema": "../../test-schema.json",
   "registry": {
     "http://example.com/": {
-      "const": { "$id": "http://example.com/oh-hey-not-an-id" }
+      "const": {
+        "$id": "http://example.com/oh-hey-not-an-id"
+      }
+    },
+    "http://example.com/anchor": {
+      "const": {
+        "$id": "#oh-hey-not-an-anchor"
+      }
     }
   },
   "tests": [
     {
       "ref": "http://example.com/oh-hey-not-an-id",
+      "error": true
+    },
+    {
+      "ref": "http://example.com/anchor#oh-hey-not-an-anchor",
       "error": true
     }
   ]

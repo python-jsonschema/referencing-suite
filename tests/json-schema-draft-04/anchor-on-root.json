@@ -1,0 +1,26 @@
+{
+  "$schema": "../../test-schema.json",
+  "registry": {
+    "http://example.com/without-id": {
+      "id": "#root",
+      "doc": "without-id"
+    }
+  },
+  "tests": [
+    {
+      "ref": "http://example.com/without-id#root",
+      "target": {
+        "id": "#root",
+        "doc": "without-id"
+      }
+    },
+    {
+      "base_uri": "http://example.com/without-id",
+      "ref": "#root",
+      "target": {
+        "id": "#root",
+        "doc": "without-id"
+      }
+    }
+  ]
+}

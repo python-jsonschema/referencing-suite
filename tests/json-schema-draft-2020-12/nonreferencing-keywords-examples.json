@@ -2,12 +2,30 @@
   "$schema": "../../test-schema.json",
   "registry": {
     "http://example.com/": {
-      "examples": [{ "$id": "http://example.com/oh-hey-not-an-id" }]
+      "examples": [
+        {
+          "$id": "http://example.com/oh-hey-not-an-id"
+        },
+        {
+          "$anchor": "oh-hey-not-an-anchor"
+        },
+        {
+          "$dynamicAnchor": "oh-hey-not-a-dynamic-anchor"
+        }
+      ]
     }
   },
   "tests": [
     {
       "ref": "http://example.com/oh-hey-not-an-id",
+      "error": true
+    },
+    {
+      "ref": "http://example.com/#oh-hey-not-an-anchor",
+      "error": true
+    },
+    {
+      "ref": "http://example.com/#oh-hey-not-a-dynamic-anchor",
       "error": true
     }
   ]

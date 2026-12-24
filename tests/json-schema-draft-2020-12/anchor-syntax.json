@@ -1,0 +1,35 @@
+{
+  "$schema": "../../test-schema.json",
+  "registry": {
+    "http://example.com/": {
+      "$defs": {
+        "case_0": {
+          "$anchor": "a-1.2_3",
+          "which": 0
+        },
+        "case_1": {
+          "$anchor": "_a-1.2_3",
+          "which": 1
+        }
+      }
+    }
+  },
+  "tests": [
+    {
+      "base_uri": "http://example.com/",
+      "ref": "#a-1.2_3",
+      "target": {
+        "$anchor": "a-1.2_3",
+        "which": 0
+      }
+    },
+    {
+      "base_uri": "http://example.com/",
+      "ref": "#_a-1.2_3",
+      "target": {
+        "$anchor": "_a-1.2_3",
+        "which": 1
+      }
+    }
+  ]
+}

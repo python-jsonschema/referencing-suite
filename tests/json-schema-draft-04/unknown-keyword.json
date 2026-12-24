@@ -5,12 +5,20 @@
       "unknownKeyword": {
         "id": "http://example.com/oh-hey-not-a-real-known-id",
         "abc": 123
+      },
+      "unknownKeywordWithAnchor": {
+        "id": "#oh-hey-not-an-anchor",
+        "def": 456
       }
     }
   },
   "tests": [
     {
       "ref": "http://example.com/oh-hey-not-a-real-known-id",
+      "error": true
+    },
+    {
+      "ref": "http://example.com/#oh-hey-not-an-anchor",
       "error": true
     }
   ]

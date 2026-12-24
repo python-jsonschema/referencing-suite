@@ -1,0 +1,48 @@
+{
+  "$schema": "../../test-schema.json",
+  "registry": {
+    "http://example.com/without-id": {
+      "$anchor": "root",
+      "doc": "without-id"
+    },
+    "http://example.com/with-id": {
+      "$id": "http://example.com/with-id",
+      "$anchor": "root",
+      "doc": "with-id"
+    }
+  },
+  "tests": [
+    {
+      "ref": "http://example.com/without-id#root",
+      "target": {
+        "$anchor": "root",
+        "doc": "without-id"
+      }
+    },
+    {
+      "base_uri": "http://example.com/without-id",
+      "ref": "#root",
+      "target": {
+        "$anchor": "root",
+        "doc": "without-id"
+      }
+    },
+    {
+      "ref": "http://example.com/with-id#root",
+      "target": {
+        "$id": "http://example.com/with-id",
+        "$anchor": "root",
+        "doc": "with-id"
+      }
+    },
+    {
+      "base_uri": "http://example.com/with-id",
+      "ref": "#root",
+      "target": {
+        "$id": "http://example.com/with-id",
+        "$anchor": "root",
+        "doc": "with-id"
+      }
+    }
+  ]
+}

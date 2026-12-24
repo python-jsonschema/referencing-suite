@@ -1,0 +1,38 @@
+{
+  "$schema": "../../test-schema.json",
+  "registry": {
+    "http://example.com/": {
+      "definitions": {
+        "outer": {
+          "$id": "#foo",
+          "which": "outer"
+        },
+        "sub": {
+          "$id": "http://example.com/sub",
+          "definitions": {
+            "inner": {
+              "$id": "#foo",
+              "which": "inner"
+            }
+          }
+        }
+      }
+    }
+  },
+  "tests": [
+    {
+      "ref": "http://example.com/#foo",
+      "target": {
+        "$id": "#foo",
+        "which": "outer"
+      }
+    },
+    {
+      "ref": "http://example.com/sub#foo",
+      "target": {
+        "$id": "#foo",
+        "which": "inner"
+      }
+    }
+  ]
+}

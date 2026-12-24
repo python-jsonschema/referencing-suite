@@ -13,6 +13,15 @@
         },
         {
           "id": "ignored-id/foo.json"
+        },
+        {
+          "$ref": "foo.json",
+          "properties": {
+            "sub": {
+              "id": "http://example.com/ignored-sub",
+              "sub": true
+            }
+          }
         }
       ]
     }
@@ -44,6 +53,20 @@
           "id": "foo.json"
         }
       },
+      "why": {
+        "summary": "When a validator encounters \"$ref\", it SHOULD replace the current schema with the referenced schema.",
+        "specifications": [
+          {
+            "name": "draft-zyp-json-schema-03",
+            "section": "5.28",
+            "link": "https://datatracker.ietf.org/doc/html/draft-zyp-json-schema-03#rfc.section.5.28"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "http://example.com/ignored-sub",
+      "error": true,
       "why": {
         "summary": "When a validator encounters \"$ref\", it SHOULD replace the current schema with the referenced schema.",
         "specifications": [

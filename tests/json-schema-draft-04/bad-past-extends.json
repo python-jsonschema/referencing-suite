@@ -1,0 +1,17 @@
+{
+  "$schema": "../../test-schema.json",
+  "registry": {
+    "http://example.com/": {
+      "extends": {
+        "id": "http://example.com/past-extends",
+        "foo": "bar"
+      }
+    }
+  },
+  "tests": [
+    {
+      "ref": "http://example.com/past-extends",
+      "error": true
+    }
+  ]
+}
