@@ -5,18 +5,35 @@
       "id": "http://example.com/",
       "allOf": [
         {
-          "id": "ignored-id.json",
+          "id": "ignored-id/",
           "$ref": "foo.json"
         },
-        { "id": "foo.json" },
-        { "id": "ignored-id.json/foo.json" }
+        {
+          "id": "foo.json"
+        },
+        {
+          "id": "ignored-id/foo.json"
+        }
       ]
     }
   },
   "tests": [
     {
-      "ref": "http://example.com/ignored-id.json",
+      "ref": "http://example.com/ignored-id/",
       "error": true
+    },
+    {
+      "ref": "http://example.com/#/allOf/0",
+      "target": {
+        "id": "ignored-id/",
+        "$ref": "foo.json"
+      },
+      "then": {
+        "ref": "foo.json",
+        "target": {
+          "id": "foo.json"
+        }
+      }
     }
   ]
 }
