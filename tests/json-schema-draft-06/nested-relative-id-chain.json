@@ -1,0 +1,68 @@
+{
+  "$schema": "../../test-schema.json",
+  "registry": {
+    "http://example.com/a/b/c": {
+      "definitions": {
+        "d": {
+          "$id": "d/",
+          "definitions": {
+            "ef": {
+              "$id": "e/f",
+              "definitions": {
+                "g": {
+                  "$id": "../g",
+                  "level": 3
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "tests": [
+    {
+      "ref": "http://example.com/a/b/d/",
+      "target": {
+        "$id": "d/",
+        "definitions": {
+          "ef": {
+            "$id": "e/f",
+            "definitions": {
+              "g": {
+                "$id": "../g",
+                "level": 3
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "ref": "http://example.com/a/b/d/e/f",
+      "target": {
+        "$id": "e/f",
+        "definitions": {
+          "g": {
+            "$id": "../g",
+            "level": 3
+          }
+        }
+      },
+      "then": {
+        "ref": "../g",
+        "target": {
+          "$id": "../g",
+          "level": 3
+        }
+      }
+    },
+    {
+      "ref": "http://example.com/a/b/d/g",
+      "target": {
+        "$id": "../g",
+        "level": 3
+      }
+    }
+  ]
+}

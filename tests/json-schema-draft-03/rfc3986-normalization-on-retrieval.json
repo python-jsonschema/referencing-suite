@@ -41,8 +41,15 @@
         "port": {
           "id": "http://example.com/id/default/port",
           "pop": 37
+        },
+        "dot_segments": {
+          "id": "http://example.com/id/a/c/d",
+          "dot": "internal"
         }
       }
+    },
+    "http://example.com/a/c/d": {
+      "dot": "external"
     }
   },
   "tests": [
@@ -117,6 +124,39 @@
       "target": {
         "id": "http://example.com/id/default/port",
         "pop": 37
+      }
+    },
+    {
+      "ref": "http://example.com/a/b/../c/./d",
+      "target": {
+        "dot": "external"
+      },
+      "why": {
+        "summary": "URI normalizers remove complete dot-segments (. and ..) from paths using remove_dot_segments.",
+        "specifications": [
+          {
+            "rfc": 3986,
+            "section": "6.2.2.3",
+            "link": "https://datatracker.ietf.org/doc/html/rfc3986#section-6.2.2.3"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "http://example.com/id/a/b/../c/./d",
+      "target": {
+        "id": "http://example.com/id/a/c/d",
+        "dot": "internal"
+      },
+      "why": {
+        "summary": "URI normalizers remove complete dot-segments (. and ..) from paths using remove_dot_segments.",
+        "specifications": [
+          {
+            "rfc": 3986,
+            "section": "6.2.2.3",
+            "link": "https://datatracker.ietf.org/doc/html/rfc3986#section-6.2.2.3"
+          }
+        ]
       }
     }
   ]

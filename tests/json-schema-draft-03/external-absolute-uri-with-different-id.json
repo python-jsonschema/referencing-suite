@@ -1,0 +1,43 @@
+{
+  "$schema": "../../test-schema.json",
+  "registry": {
+    "http://example.com/retrieval": {
+      "id": "http://example.org/dir/canonical",
+      "doc": "both"
+    },
+    "http://example.org/dir/sibling": {
+      "doc": "canonical-sibling"
+    },
+    "http://example.com/sibling": {
+      "doc": "retrieval-sibling"
+    }
+  },
+  "tests": [
+    {
+      "ref": "http://example.com/retrieval",
+      "target": {
+        "id": "http://example.org/dir/canonical",
+        "doc": "both"
+      },
+      "then": {
+        "ref": "sibling",
+        "target": {
+          "doc": "canonical-sibling"
+        }
+      }
+    },
+    {
+      "ref": "http://example.org/dir/canonical",
+      "target": {
+        "id": "http://example.org/dir/canonical",
+        "doc": "both"
+      },
+      "then": {
+        "ref": "sibling",
+        "target": {
+          "doc": "canonical-sibling"
+        }
+      }
+    }
+  ]
+}

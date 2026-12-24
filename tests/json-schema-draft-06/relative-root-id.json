@@ -1,0 +1,37 @@
+{
+  "$schema": "../../test-schema.json",
+  "registry": {
+    "http://example.com/a/b": {
+      "$id": "sub/schema.json",
+      "doc": "root-relative"
+    },
+    "http://example.com/a/sub/sibling.json": {
+      "doc": "sibling"
+    },
+    "http://example.com/a/sibling.json": {
+      "doc": "wrong-sibling"
+    }
+  },
+  "tests": [
+    {
+      "ref": "http://example.com/a/sub/schema.json",
+      "target": {
+        "$id": "sub/schema.json",
+        "doc": "root-relative"
+      }
+    },
+    {
+      "ref": "http://example.com/a/b",
+      "target": {
+        "$id": "sub/schema.json",
+        "doc": "root-relative"
+      },
+      "then": {
+        "ref": "sibling.json",
+        "target": {
+          "doc": "sibling"
+        }
+      }
+    }
+  ]
+}

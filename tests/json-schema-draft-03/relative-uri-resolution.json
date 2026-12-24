@@ -1,0 +1,238 @@
+{
+  "$schema": "../../test-schema.json",
+  "registry": {
+    "http://example.com/a/b/c?q=1": {
+      "doc": "base",
+      "sub": {
+        "sub": true
+      }
+    },
+    "http://example.com/a/b/g": {
+      "doc": "sibling"
+    },
+    "http://example.com/a/b/": {
+      "doc": "current-dir"
+    },
+    "http://example.com/a/g": {
+      "doc": "parent-sibling"
+    },
+    "http://example.com/a/": {
+      "doc": "parent-dir"
+    },
+    "http://example.com/g": {
+      "doc": "root-sibling"
+    },
+    "http://example.com/": {
+      "doc": "root"
+    },
+    "http://example.org/g": {
+      "doc": "other-host"
+    },
+    "http://example.com/a/b/c?y=2": {
+      "doc": "new-query"
+    },
+    "http://example.com/a/b/g?y=2": {
+      "doc": "sibling-with-query"
+    }
+  },
+  "tests": [
+    {
+      "base_uri": "http://example.com/a/b/c?q=1",
+      "ref": "g",
+      "target": {
+        "doc": "sibling"
+      }
+    },
+    {
+      "base_uri": "http://example.com/a/b/c?q=1",
+      "ref": "./g",
+      "target": {
+        "doc": "sibling"
+      }
+    },
+    {
+      "base_uri": "http://example.com/a/b/c?q=1",
+      "ref": ".",
+      "target": {
+        "doc": "current-dir"
+      }
+    },
+    {
+      "base_uri": "http://example.com/a/b/c?q=1",
+      "ref": "./",
+      "target": {
+        "doc": "current-dir"
+      }
+    },
+    {
+      "base_uri": "http://example.com/a/b/c?q=1",
+      "ref": "../g",
+      "target": {
+        "doc": "parent-sibling"
+      }
+    },
+    {
+      "base_uri": "http://example.com/a/b/c?q=1",
+      "ref": "..",
+      "target": {
+        "doc": "parent-dir"
+      }
+    },
+    {
+      "base_uri": "http://example.com/a/b/c?q=1",
+      "ref": "../",
+      "target": {
+        "doc": "parent-dir"
+      }
+    },
+    {
+      "base_uri": "http://example.com/a/b/c?q=1",
+      "ref": "../../g",
+      "target": {
+        "doc": "root-sibling"
+      }
+    },
+    {
+      "base_uri": "http://example.com/a/b/c?q=1",
+      "ref": "../../../g",
+      "target": {
+        "doc": "root-sibling"
+      },
+      "why": {
+        "summary": "Excess .. segments are clamped at the root path and cannot alter the authority.",
+        "specifications": [
+          {
+            "rfc": 3986,
+            "section": "5.4",
+            "link": "https://datatracker.ietf.org/doc/html/rfc3986#section-5.4"
+          }
+        ]
+      }
+    },
+    {
+      "base_uri": "http://example.com/a/b/c?q=1",
+      "ref": "/g",
+      "target": {
+        "doc": "root-sibling"
+      }
+    },
+    {
+      "base_uri": "http://example.com/a/b/c?q=1",
+      "ref": "/a/b/../g",
+      "target": {
+        "doc": "parent-sibling"
+      }
+    },
+    {
+      "base_uri": "http://example.com/a/b/c?q=1",
+      "ref": "//example.org/g",
+      "target": {
+        "doc": "other-host"
+      }
+    },
+    {
+      "base_uri": "http://example.com/a/b/c?q=1",
+      "ref": "?y=2",
+      "target": {
+        "doc": "new-query"
+      },
+      "why": {
+        "summary": "A query-only relative reference replaces the base URI query while preserving the base path.",
+        "specifications": [
+          {
+            "rfc": 3986,
+            "section": "5.2.2",
+            "link": "https://datatracker.ietf.org/doc/html/rfc3986#section-5.2.2"
+          }
+        ]
+      }
+    },
+    {
+      "base_uri": "http://example.com/a/b/c?q=1",
+      "ref": "g?y=2",
+      "target": {
+        "doc": "sibling-with-query"
+      }
+    },
+    {
+      "base_uri": "http://example.com/a/b/c?q=1",
+      "ref": "",
+      "target": {
+        "doc": "base",
+        "sub": {
+          "sub": true
+        }
+      },
+      "why": {
+        "summary": "An empty URI reference resolves to the base URI without its fragment, preserving both path and query.",
+        "specifications": [
+          {
+            "rfc": 3986,
+            "section": "5.2.2",
+            "link": "https://datatracker.ietf.org/doc/html/rfc3986#section-5.2.2"
+          }
+        ]
+      }
+    },
+    {
+      "base_uri": "http://example.com/a/b/c?q=1",
+      "ref": "#/doc",
+      "target": "base"
+    },
+    {
+      "ref": "http://example.com/a/b/c?q=1#/sub",
+      "target": {
+        "sub": true
+      },
+      "then": {
+        "ref": "g",
+        "target": {
+          "doc": "sibling"
+        },
+        "why": {
+          "summary": "Any fragment component is stripped when establishing the base URI for subsequent relative reference resolution.",
+          "specifications": [
+            {
+              "rfc": 3986,
+              "section": "5.1",
+              "link": "https://datatracker.ietf.org/doc/html/rfc3986#section-5.1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ref": "http://example.com/a/b/c?q=1#/sub",
+      "target": {
+        "sub": true
+      },
+      "then": {
+        "ref": "",
+        "target": {
+          "doc": "base",
+          "sub": {
+            "sub": true
+          }
+        },
+        "why": {
+          "summary": "Resolving an empty reference returns the base resource with its fragment stripped.",
+          "specifications": [
+            {
+              "rfc": 3986,
+              "section": "5.2.2",
+              "link": "https://datatracker.ietf.org/doc/html/rfc3986#section-5.2.2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ref": "g",
+      "error": true
+    },
+    {
+      "ref": "#/doc",
+      "error": true
+    }
+  ]
+}
