@@ -1,0 +1,20 @@
+{
+  "$schema": "../../test-schema.json",
+  "registry": {
+    "http://example.com/": {
+      "extends": {
+        "id": "http://example.com/oh-hey-an-extends",
+        "abc": 123
+      }
+    }
+  },
+  "tests": [
+    {
+      "ref": "http://example.com/oh-hey-an-extends",
+      "target": {
+        "id": "http://example.com/oh-hey-an-extends",
+        "abc": 123
+      }
+    }
+  ]
+}

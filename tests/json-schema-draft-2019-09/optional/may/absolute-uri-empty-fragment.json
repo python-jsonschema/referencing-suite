@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../test-schema.json",
+  "registry": {
+    "http://example.com/": {
+      "$id": "http://example.com/foo#",
+      "foo": "bar"
+    }
+  },
+  "tests": [
+    {
+      "ref": "http://example.com/foo",
+      "target": {
+        "$id": "http://example.com/foo#",
+        "foo": "bar"
+      },
+      "why": {
+        "summary": "Implementations MAY normalize a URI ending with an empty fragment by removing the fragment, though schema authors SHOULD NOT rely on this across implementations.",
+        "specifications": [
+          {
+            "name": "draft-handrews-json-schema-02",
+            "section": "8.2.2",
+            "link": "https://datatracker.ietf.org/doc/html/draft-handrews-json-schema-02#section-8.2.2"
+          }
+        ]
+      }
+    }
+  ]
+}

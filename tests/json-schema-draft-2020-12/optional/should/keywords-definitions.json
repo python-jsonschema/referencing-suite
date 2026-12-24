@@ -1,0 +1,32 @@
+{
+  "$schema": "../../../../test-schema.json",
+  "registry": {
+    "http://example.com/": {
+      "definitions": {
+        "foo": {
+          "$id": "http://example.com/oh-hey-a-subschema",
+          "abc": 123
+        }
+      }
+    }
+  },
+  "tests": [
+    {
+      "ref": "http://example.com/oh-hey-a-subschema",
+      "target": {
+        "$id": "http://example.com/oh-hey-a-subschema",
+        "abc": 123
+      },
+      "why": {
+        "summary": "Implementations SHOULD assume that \"$defs\" and \"definitions\" have the same behavior when the default meta-schema is used.",
+        "specifications": [
+          {
+            "name": "draft-bhutton-json-schema-validation-01",
+            "section": "Appendix A",
+            "link": "https://datatracker.ietf.org/doc/html/draft-bhutton-json-schema-validation-01#appendix-A"
+          }
+        ]
+      }
+    }
+  ]
+}

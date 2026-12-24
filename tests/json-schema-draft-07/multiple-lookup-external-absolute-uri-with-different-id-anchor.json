@@ -20,23 +20,43 @@
       "ref": "http://example.com/#/definitions/foo",
       "target": {
         "$id": "http://example.org/foo",
-        "definitions": { "bar": { "$id": "#baz", "quux": "eggs" } }
+        "definitions": {
+          "bar": {
+            "$id": "#baz",
+            "quux": "eggs"
+          }
+        }
       },
       "then": {
         "ref": "#baz",
-        "target": { "$id": "#baz", "quux": "eggs" }
+        "target": {
+          "$id": "#baz",
+          "quux": "eggs"
+        }
       }
     },
     {
       "ref": "http://example.com/#/definitions/foo",
       "target": {
         "$id": "http://example.org/foo",
-        "definitions": { "bar": { "$id": "#baz", "quux": "eggs" } }
+        "definitions": {
+          "bar": {
+            "$id": "#baz",
+            "quux": "eggs"
+          }
+        }
       },
       "then": {
         "ref": "http://example.org/foo#baz",
-        "target": { "$id": "#baz", "quux": "eggs" }
+        "target": {
+          "$id": "#baz",
+          "quux": "eggs"
+        }
       }
+    },
+    {
+      "ref": "http://example.com/#baz",
+      "error": true
     }
   ]
 }

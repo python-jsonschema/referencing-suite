@@ -1,5 +1,5 @@
 {
-  "$schema": "../../test-schema.json",
+  "$schema": "../../../../test-schema.json",
   "registry": {
     "http://example.com/": {
       "dependentSchemas": {
@@ -29,6 +29,16 @@
           "$id": "foo",
           "bar": "baz"
         }
+      },
+      "why": {
+        "summary": "Implementations MAY choose not to support addressing subschemas within an embedded schema resource via a JSON Pointer appended to an outer resource's URI.",
+        "specifications": [
+          {
+            "name": "draft-bhutton-json-schema-01",
+            "section": "9.2.1",
+            "link": "https://datatracker.ietf.org/doc/html/draft-bhutton-json-schema-01#section-9.2.1"
+          }
+        ]
       }
     },
     {
@@ -49,6 +59,16 @@
             }
           }
         }
+      },
+      "why": {
+        "summary": "Implementations MAY choose not to support addressing subschemas within an embedded schema resource via a JSON Pointer appended to an outer resource's URI.",
+        "specifications": [
+          {
+            "name": "draft-bhutton-json-schema-01",
+            "section": "9.2.1",
+            "link": "https://datatracker.ietf.org/doc/html/draft-bhutton-json-schema-01#section-9.2.1"
+          }
+        ]
       }
     }
   ]

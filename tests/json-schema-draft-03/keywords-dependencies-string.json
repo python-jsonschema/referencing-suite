@@ -2,11 +2,13 @@
   "$schema": "../../test-schema.json",
   "registry": {
     "http://example.com/": {
-      "definitions": {
-        "foo": {
-          "$id": "http://example.com/oh-hey-a-subschema",
+      "dependencies": {
+        "foo": "bar",
+        "baz": {
+          "id": "http://example.com/oh-hey-a-subschema",
           "abc": 123
-        }
+        },
+        "quux": "spam"
       }
     }
   },
@@ -14,7 +16,7 @@
     {
       "ref": "http://example.com/oh-hey-a-subschema",
       "target": {
-        "$id": "http://example.com/oh-hey-a-subschema",
+        "id": "http://example.com/oh-hey-a-subschema",
         "abc": 123
       }
     }
