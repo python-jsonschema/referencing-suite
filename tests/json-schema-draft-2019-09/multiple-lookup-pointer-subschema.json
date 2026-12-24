@@ -1,0 +1,39 @@
+{
+  "$schema": "../../test-schema.json",
+  "registry": {
+    "http://example.com/": {
+      "$defs": {
+        "a": {
+          "$defs": {
+            "b": {
+              "wrong": true
+            }
+          },
+          "a": true
+        },
+        "b": {
+          "right": true
+        }
+      }
+    }
+  },
+  "tests": [
+    {
+      "ref": "http://example.com/#/$defs/a",
+      "target": {
+        "$defs": {
+          "b": {
+            "wrong": true
+          }
+        },
+        "a": true
+      },
+      "then": {
+        "ref": "#/$defs/b",
+        "target": {
+          "right": true
+        }
+      }
+    }
+  ]
+}

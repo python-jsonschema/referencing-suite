@@ -1,0 +1,43 @@
+{
+  "$schema": "../../test-schema.json",
+  "registry": {
+    "http://example.com/foo": {
+      "": "empty-key",
+      "nested": {
+        "": "nested-empty"
+      }
+    }
+  },
+  "tests": [
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/",
+      "target": "empty-key",
+      "why": {
+        "summary": "A single slash fragment #/ references the empty-string member key, distinct from # which references the whole document.",
+        "specifications": [
+          {
+            "rfc": 6901,
+            "section": "6",
+            "link": "https://datatracker.ietf.org/doc/html/rfc6901#section-6"
+          }
+        ]
+      }
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/nested/",
+      "target": "nested-empty"
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#",
+      "target": {
+        "": "empty-key",
+        "nested": {
+          "": "nested-empty"
+        }
+      }
+    }
+  ]
+}

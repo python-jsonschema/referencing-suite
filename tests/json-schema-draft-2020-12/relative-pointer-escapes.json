@@ -5,7 +5,21 @@
       "foo": {
         "tilde~field": "bar",
         "slash/field": "baz",
-        "percent%field": "quux"
+        "percent%field": "quux",
+        "~1": "tilde-one",
+        "a": {
+          "b": "nested"
+        },
+        "a/b": "single-key",
+        "space field": "space",
+        "hash#field": "hash",
+        "quote\"field": "quote",
+        "é": "utf8",
+        "/": "wrong-slash",
+        "a~1b": "literal-tilde-one",
+        "a%2Fb": "literal-percent",
+        "invalid~2escape": "should-not-match",
+        "trailing~": "should-not-match"
       }
     }
   },
@@ -24,6 +38,106 @@
       "base_uri": "http://example.com/foo",
       "ref": "#/foo/percent%25field",
       "target": "quux"
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/foo/~01",
+      "target": "tilde-one",
+      "why": {
+        "summary": "Escape sequences are decoded by transforming ~1 to / before transforming ~0 to ~, so ~01 decodes to ~1 rather than /.",
+        "specifications": [
+          {
+            "rfc": 6901,
+            "section": "4",
+            "link": "https://datatracker.ietf.org/doc/html/rfc6901#section-4"
+          }
+        ]
+      }
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/foo/a~1b",
+      "target": "single-key"
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/foo/a%7E1b",
+      "target": "single-key",
+      "why": {
+        "summary": "URI fragment percent-decoding occurs before JSON Pointer escape decoding, so %7E1 becomes ~1 and then /.",
+        "specifications": [
+          {
+            "rfc": 6901,
+            "section": "6",
+            "link": "https://datatracker.ietf.org/doc/html/rfc6901#section-6"
+          }
+        ]
+      }
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/foo/a%2Fb",
+      "target": "nested",
+      "why": {
+        "summary": "URI fragment percent-decoding occurs before JSON Pointer token splitting, so %2F becomes a token separator /.",
+        "specifications": [
+          {
+            "rfc": 6901,
+            "section": "6",
+            "link": "https://datatracker.ietf.org/doc/html/rfc6901#section-6"
+          }
+        ]
+      }
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/foo/space%20field",
+      "target": "space"
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/foo/hash%23field",
+      "target": "hash"
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/foo/quote%22field",
+      "target": "quote"
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/foo/%C3%A9",
+      "target": "utf8"
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/foo/invalid~2escape",
+      "error": true,
+      "why": {
+        "summary": "Only ~0 and ~1 are valid JSON Pointer escape sequences.",
+        "specifications": [
+          {
+            "rfc": 6901,
+            "section": "3",
+            "link": "https://datatracker.ietf.org/doc/html/rfc6901#section-3"
+          }
+        ]
+      }
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/foo/trailing~",
+      "error": true,
+      "why": {
+        "summary": "An unescaped trailing ~ is invalid JSON Pointer syntax.",
+        "specifications": [
+          {
+            "rfc": 6901,
+            "section": "3",
+            "link": "https://datatracker.ietf.org/doc/html/rfc6901#section-3"
+          }
+        ]
+      }
     }
   ]
 }

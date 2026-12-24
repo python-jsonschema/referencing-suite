@@ -1,0 +1,163 @@
+{
+  "$schema": "../../test-schema.json",
+  "registry": {
+    "http://example.com/foo": {
+      "arr": [2, 4, 6],
+      "str": "hello",
+      "num": 42,
+      "nil": null
+    }
+  },
+  "tests": [
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/arr/3",
+      "error": true
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/arr/99",
+      "error": true
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/arr/bar",
+      "error": true
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/str/0",
+      "error": true
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/num/0",
+      "error": true
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/nil/0",
+      "error": true
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/arr/00",
+      "error": true,
+      "why": {
+        "summary": "Array indices MUST NOT have leading zeros.",
+        "specifications": [
+          {
+            "rfc": 6901,
+            "section": "4",
+            "link": "https://datatracker.ietf.org/doc/html/rfc6901#section-4"
+          }
+        ]
+      }
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/arr/01",
+      "error": true,
+      "why": {
+        "summary": "Array indices MUST NOT have leading zeros.",
+        "specifications": [
+          {
+            "rfc": 6901,
+            "section": "4",
+            "link": "https://datatracker.ietf.org/doc/html/rfc6901#section-4"
+          }
+        ]
+      }
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/arr/-1",
+      "error": true,
+      "why": {
+        "summary": "Array indices MUST be non-negative base-10 integers.",
+        "specifications": [
+          {
+            "rfc": 6901,
+            "section": "4",
+            "link": "https://datatracker.ietf.org/doc/html/rfc6901#section-4"
+          }
+        ]
+      }
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/arr/-",
+      "error": true,
+      "why": {
+        "summary": "The - token refers to the nonexistent element after the last array element and always results in an error on evaluation.",
+        "specifications": [
+          {
+            "rfc": 6901,
+            "section": "4",
+            "link": "https://datatracker.ietf.org/doc/html/rfc6901#section-4"
+          }
+        ]
+      }
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/arr/+1",
+      "error": true,
+      "why": {
+        "summary": "Array indices consist only of ASCII digits with no leading sign.",
+        "specifications": [
+          {
+            "rfc": 6901,
+            "section": "4",
+            "link": "https://datatracker.ietf.org/doc/html/rfc6901#section-4"
+          }
+        ]
+      }
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/arr/1.0",
+      "error": true,
+      "why": {
+        "summary": "Array indices consist only of ASCII digits.",
+        "specifications": [
+          {
+            "rfc": 6901,
+            "section": "4",
+            "link": "https://datatracker.ietf.org/doc/html/rfc6901#section-4"
+          }
+        ]
+      }
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/arr/%201",
+      "error": true,
+      "why": {
+        "summary": "Array indices consist only of ASCII digits with no whitespace.",
+        "specifications": [
+          {
+            "rfc": 6901,
+            "section": "4",
+            "link": "https://datatracker.ietf.org/doc/html/rfc6901#section-4"
+          }
+        ]
+      }
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/arr/1%20",
+      "error": true,
+      "why": {
+        "summary": "Array indices consist only of ASCII digits with no whitespace.",
+        "specifications": [
+          {
+            "rfc": 6901,
+            "section": "4",
+            "link": "https://datatracker.ietf.org/doc/html/rfc6901#section-4"
+          }
+        ]
+      }
+    }
+  ]
+}

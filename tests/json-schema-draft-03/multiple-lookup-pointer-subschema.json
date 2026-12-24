@@ -1,0 +1,39 @@
+{
+  "$schema": "../../test-schema.json",
+  "registry": {
+    "http://example.com/": {
+      "properties": {
+        "a": {
+          "properties": {
+            "b": {
+              "wrong": true
+            }
+          },
+          "a": true
+        },
+        "b": {
+          "right": true
+        }
+      }
+    }
+  },
+  "tests": [
+    {
+      "ref": "http://example.com/#/properties/a",
+      "target": {
+        "properties": {
+          "b": {
+            "wrong": true
+          }
+        },
+        "a": true
+      },
+      "then": {
+        "ref": "#/properties/b",
+        "target": {
+          "right": true
+        }
+      }
+    }
+  ]
+}

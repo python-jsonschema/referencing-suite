@@ -1,0 +1,39 @@
+{
+  "$schema": "../../test-schema.json",
+  "registry": {
+    "http://example.com/": {
+      "definitions": {
+        "a": {
+          "definitions": {
+            "b": {
+              "wrong": true
+            }
+          },
+          "a": true
+        },
+        "b": {
+          "right": true
+        }
+      }
+    }
+  },
+  "tests": [
+    {
+      "ref": "http://example.com/#/definitions/a",
+      "target": {
+        "definitions": {
+          "b": {
+            "wrong": true
+          }
+        },
+        "a": true
+      },
+      "then": {
+        "ref": "#/definitions/b",
+        "target": {
+          "right": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "../../test-schema.json",
+  "registry": {
+    "http://example.com/foo": {
+      "false_val": false,
+      "null_val": null,
+      "zero_val": 0,
+      "empty_str": "",
+      "empty_arr": [],
+      "empty_obj": {}
+    }
+  },
+  "tests": [
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/false_val",
+      "target": false
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/null_val",
+      "target": null
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/zero_val",
+      "target": 0
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/empty_str",
+      "target": ""
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/empty_arr",
+      "target": []
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/empty_obj",
+      "target": {}
+    }
+  ]
+}

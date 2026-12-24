@@ -1,0 +1,43 @@
+{
+  "$schema": "../../test-schema.json",
+  "registry": {
+    "http://example.com/foo": {
+      "arr": [2, 4, 6],
+      "str": "hello",
+      "num": 42,
+      "nil": null
+    }
+  },
+  "tests": [
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/arr/3",
+      "error": true
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/arr/99",
+      "error": true
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/arr/bar",
+      "error": true
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/str/0",
+      "error": true
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/num/0",
+      "error": true
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/nil/0",
+      "error": true
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "../../test-schema.json",
+  "registry": {
+    "http://example.com/": {
+      "foo": {
+        "bar": "baz"
+      }
+    }
+  },
+  "tests": [
+    {
+      "ref": "http://example.com/does-not-exist",
+      "error": true
+    },
+    {
+      "base_uri": "http://example.com/",
+      "ref": "#/does-not-exist",
+      "error": true
+    },
+    {
+      "base_uri": "http://example.com/",
+      "ref": "#/foo/does-not-exist",
+      "error": true
+    },
+    {
+      "ref": "http://example.com/",
+      "target": {
+        "foo": {
+          "bar": "baz"
+        }
+      },
+      "then": {
+        "ref": "#/does-not-exist",
+        "error": true
+      }
+    }
+  ]
+}
