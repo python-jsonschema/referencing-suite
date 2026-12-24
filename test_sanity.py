@@ -127,6 +127,31 @@ def test_no_stray_files_in_tests_directory():
     assert non_json == []
 
 
+def test_optional_subdirectories_are_well_formed():
+    allowed_levels = {"should", "may"}
+
+    for version in VERSIONS.iterdir():
+        if not version.is_dir():
+            continue
+
+        subdirs = [path for path in version.iterdir() if path.is_dir()]
+        assert {path.name for path in subdirs} <= {"optional"}
+
+        optional_dir = version / "optional"
+        if not optional_dir.exists():
+            continue
+
+        entries = list(optional_dir.iterdir())
+        assert entries
+        assert all(entry.is_dir() for entry in entries)
+        assert {entry.name for entry in entries} <= allowed_levels
+
+        for level_dir in entries:
+            level_entries = list(level_dir.iterdir())
+            assert level_entries
+            assert all(entry.is_file() for entry in level_entries)
+
+
 def _document(*tests, registry=None):
     return {
         "$schema": "../../test-schema.json",

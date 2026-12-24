@@ -47,11 +47,24 @@ Below is an example of such a test file, followed by a description of how to int
 ```
 
 Ignore the `$schema` property, it simply denotes that each test file satisfies a JSON Schema found at the given path.
-The `registry` property contains a mapping between URIs and documents which are expected to be available for the duration of the tests.
-The tests are found in the `tests` array, and each object within the array contain:
+The `registry` property is always present and contains a mapping between retrieval URIs and documents which are expected to be available for the duration of the tests.
+The tests are found in the `tests` array, and each object within the array contains:
 
-  * a `ref` key which is a reference to be resolved, along with an optional base URI to use to resolve a relative reference against
+  * a `ref` key which is a reference to be resolved, along with an optional `base_uri` to use to resolve a relative reference against (may be omitted when `ref` is an absolute URI or when testing an expected failure without a base URI, and is forbidden inside `then`)
 
-  * *either* of a `target` key which is the expected result of resolving the reference (taking into account the registry), *or* contain the key `error`, indicating that resolving the reference should produce some sort of error (because the reference is broken or somehow invalid)
+  * *either* a `target` key which is the expected JSON value resulting from resolving the reference (taking into account the registry, and which may be any JSON value such as an object, boolean, or JSON Pointer target), *or* an `error` key set to `true`, indicating that resolving the reference should produce some sort of error (because the reference is broken or somehow invalid)
 
-  * an optional `then` key, which itself is a further test (recursively), and which is meant to be resolved *statefully* given the result of parent tests
+  * an optional `then` key (only present alongside `target`), which itself is a further test (recursively), and which is meant to be resolved *statefully* given the result of parent tests
+
+  * an optional `why` key containing a human-readable `summary` and/or `specifications` references explaining the expected behavior
+
+### Optional Tests
+
+Tests directly inside a specification directory cover required (`MUST`) behavior.
+Where a specification defines non-mandatory behavior, tests are placed under an `optional` subdirectory split by requirement level:
+
+  * `optional/should/` contains tests for behaviors the specification says implementations `SHOULD` support
+
+  * `optional/may/` contains tests for behaviors the specification explicitly leaves optional (`MAY` support or not support)
+
+These directories are only created for specifications that have tests at that level.
