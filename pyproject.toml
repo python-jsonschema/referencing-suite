@@ -16,6 +16,7 @@ ignore = [
   "B905",  # No need for explicit strict, this is simply zip's default behavior
   "C408",  # Calling dict is fine when it saves quoting the keys
   "C901",  # Not really something to focus on
+  "COM812",  # Conflicts with ruff format
   "CPY",  # No need for copyright notices.
   "D105",  # It's fine to not have docstrings for magic methods.
   "D107",  # __init__ especially doesn't need a docstring
@@ -59,5 +60,5 @@ combine-as-imports = true
 from-first = true
 
 [tool.ruff.lint.per-file-ignores]
-"noxfile.py" = ["ANN", "D100", "S101", "T201"]
-"test_*.py" = ["ANN", "D", "RUF012", "S", "PLR", "TRY"]
+"noxfile.py" = ["D100", "S101", "T201"]
+"test_*.py" = ["D", "RUF012", "S", "PLR", "TRY"]
