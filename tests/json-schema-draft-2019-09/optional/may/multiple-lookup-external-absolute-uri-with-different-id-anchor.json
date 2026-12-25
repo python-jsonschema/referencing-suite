@@ -1,0 +1,82 @@
+{
+  "$schema": "../../../../test-schema.json",
+  "registry": {
+    "http://example.com/": {
+      "$defs": {
+        "foo": {
+          "$id": "http://example.org/foo",
+          "$defs": {
+            "bar": {
+              "$anchor": "baz",
+              "quux": "eggs"
+            }
+          }
+        }
+      }
+    }
+  },
+  "tests": [
+    {
+      "ref": "http://example.com/#/$defs/foo",
+      "target": {
+        "$id": "http://example.org/foo",
+        "$defs": {
+          "bar": {
+            "$anchor": "baz",
+            "quux": "eggs"
+          }
+        }
+      },
+      "then": {
+        "ref": "#baz",
+        "target": {
+          "$anchor": "baz",
+          "quux": "eggs"
+        }
+      },
+      "why": {
+        "summary": "Implementations MAY choose not to support addressing an embedded schema resource via a JSON Pointer appended to an outer resource's URI.",
+        "specifications": [
+          {
+            "name": "draft-handrews-json-schema-02",
+            "section": "8.2.2.2",
+            "link": "https://datatracker.ietf.org/doc/html/draft-handrews-json-schema-02#section-8.2.2.2"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "http://example.com/#/$defs/foo",
+      "target": {
+        "$id": "http://example.org/foo",
+        "$defs": {
+          "bar": {
+            "$anchor": "baz",
+            "quux": "eggs"
+          }
+        }
+      },
+      "then": {
+        "ref": "http://example.org/foo#baz",
+        "target": {
+          "$anchor": "baz",
+          "quux": "eggs"
+        }
+      },
+      "why": {
+        "summary": "Implementations MAY choose not to support addressing an embedded schema resource via a JSON Pointer appended to an outer resource's URI.",
+        "specifications": [
+          {
+            "name": "draft-handrews-json-schema-02",
+            "section": "8.2.2.2",
+            "link": "https://datatracker.ietf.org/doc/html/draft-handrews-json-schema-02#section-8.2.2.2"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "http://example.com/#baz",
+      "error": true
+    }
+  ]
+}

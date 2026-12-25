@@ -5,12 +5,7 @@
       "definitions": {
         "foo": {
           "id": "tag:bowtie.report,2023-11:referencing-suite-tag-uris-id",
-          "definitions": {
-            "bar": {
-              "id": "#baz",
-              "quux": "eggs"
-            }
-          }
+          "quux": "eggs"
         }
       }
     }
@@ -20,16 +15,7 @@
       "ref": "tag:bowtie.report,2023-11:referencing-suite-tag-uris-id",
       "target": {
         "id": "tag:bowtie.report,2023-11:referencing-suite-tag-uris-id",
-        "definitions": {
-          "bar": {
-            "id": "#baz",
-            "quux": "eggs"
-          }
-        }
-      },
-      "then": {
-        "ref": "#baz",
-        "target": { "id": "#baz", "quux": "eggs" }
+        "quux": "eggs"
       }
     },
     {

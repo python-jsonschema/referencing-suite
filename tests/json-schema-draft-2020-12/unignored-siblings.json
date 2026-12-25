@@ -45,19 +45,6 @@
       }
     },
     {
-      "ref": "http://example.com/#/allOf/0",
-      "target": {
-        "$id": "not-ignored-id/",
-        "$ref": "foo.json"
-      },
-      "then": {
-        "ref": "foo.json",
-        "target": {
-          "$id": "not-ignored-id/foo.json"
-        }
-      }
-    },
-    {
       "ref": "http://example.com/unignored-sub",
       "target": {
         "$id": "http://example.com/unignored-sub",

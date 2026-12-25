@@ -1,0 +1,58 @@
+{
+  "$schema": "../../../../test-schema.json",
+  "registry": {
+    "http://example.com/": {
+      "definitions": {
+        "outer": {
+          "id": "#foo",
+          "which": "outer"
+        },
+        "sub": {
+          "id": "http://example.com/sub",
+          "definitions": {
+            "inner": {
+              "id": "#foo",
+              "which": "inner"
+            }
+          }
+        }
+      }
+    }
+  },
+  "tests": [
+    {
+      "ref": "http://example.com/#foo",
+      "target": {
+        "id": "#foo",
+        "which": "outer"
+      },
+      "why": {
+        "summary": "Implementations supporting inline dereferencing SHOULD support non-JSON-Pointer fragment identifiers declared via \"id\".",
+        "specifications": [
+          {
+            "name": "draft-zyp-json-schema-04",
+            "section": "7.2.4",
+            "link": "https://datatracker.ietf.org/doc/html/draft-zyp-json-schema-04#section-7.2.4"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "http://example.com/sub#foo",
+      "target": {
+        "id": "#foo",
+        "which": "inner"
+      },
+      "why": {
+        "summary": "Implementations supporting inline dereferencing SHOULD support non-JSON-Pointer fragment identifiers declared via \"id\".",
+        "specifications": [
+          {
+            "name": "draft-zyp-json-schema-04",
+            "section": "7.2.4",
+            "link": "https://datatracker.ietf.org/doc/html/draft-zyp-json-schema-04#section-7.2.4"
+          }
+        ]
+      }
+    }
+  ]
+}

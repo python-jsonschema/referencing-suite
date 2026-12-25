@@ -227,6 +227,22 @@
       }
     },
     {
+      "ref": "http://example.com/a/./b/../g",
+      "target": {
+        "doc": "parent-sibling"
+      },
+      "why": {
+        "summary": "Reference resolution applies remove_dot_segments even when the URI reference has a scheme.",
+        "specifications": [
+          {
+            "rfc": 3986,
+            "section": "5.2.2",
+            "link": "https://datatracker.ietf.org/doc/html/rfc3986#section-5.2.2"
+          }
+        ]
+      }
+    },
+    {
       "ref": "g",
       "error": true
     },

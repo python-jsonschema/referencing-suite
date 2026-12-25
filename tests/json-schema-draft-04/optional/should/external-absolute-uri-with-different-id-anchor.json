@@ -1,5 +1,5 @@
 {
-  "$schema": "../../test-schema.json",
+  "$schema": "../../../../test-schema.json",
   "registry": {
     "http://example.com/": {
       "id": "http://example.org/internal",
@@ -19,12 +19,12 @@
         "foo": "bar"
       },
       "why": {
-        "summary": "Dereferencing a non-canonical retrieval URI with a plain-name fragment resolves the fragment within the retrieved schema resource.",
+        "summary": "Implementations supporting inline dereferencing SHOULD support non-JSON-Pointer fragment identifiers declared via \"id\", including when dereferencing a non-canonical retrieval URI.",
         "specifications": [
           {
             "name": "draft-zyp-json-schema-04",
-            "section": "7.2.2",
-            "link": "https://datatracker.ietf.org/doc/html/draft-zyp-json-schema-04#section-7.2.2"
+            "section": "7.2.4",
+            "link": "https://datatracker.ietf.org/doc/html/draft-zyp-json-schema-04#section-7.2.4"
           }
         ]
       }

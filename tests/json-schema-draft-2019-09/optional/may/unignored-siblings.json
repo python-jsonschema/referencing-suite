@@ -1,0 +1,45 @@
+{
+  "$schema": "../../../../test-schema.json",
+  "registry": {
+    "http://example.com/": {
+      "$id": "http://example.com/",
+      "allOf": [
+        {
+          "$id": "not-ignored-id/",
+          "$ref": "foo.json"
+        },
+        {
+          "$id": "foo.json"
+        },
+        {
+          "$id": "not-ignored-id/foo.json"
+        }
+      ]
+    }
+  },
+  "tests": [
+    {
+      "ref": "http://example.com/#/allOf/0",
+      "target": {
+        "$id": "not-ignored-id/",
+        "$ref": "foo.json"
+      },
+      "then": {
+        "ref": "foo.json",
+        "target": {
+          "$id": "not-ignored-id/foo.json"
+        }
+      },
+      "why": {
+        "summary": "Implementations MAY choose not to support addressing an embedded schema resource via a JSON Pointer appended to an outer resource's URI.",
+        "specifications": [
+          {
+            "name": "draft-handrews-json-schema-02",
+            "section": "8.2.2.2",
+            "link": "https://datatracker.ietf.org/doc/html/draft-handrews-json-schema-02#section-8.2.2.2"
+          }
+        ]
+      }
+    }
+  ]
+}

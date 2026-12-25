@@ -23,8 +23,13 @@
         "specifications": [
           {
             "name": "draft-wright-json-schema-01",
-            "section": "9.2",
-            "link": "https://datatracker.ietf.org/doc/html/draft-wright-json-schema-01#section-9.2"
+            "section": "5",
+            "link": "https://datatracker.ietf.org/doc/html/draft-wright-json-schema-01#section-5"
+          },
+          {
+            "name": "draft-wright-json-schema-01",
+            "section": "8",
+            "link": "https://datatracker.ietf.org/doc/html/draft-wright-json-schema-01#section-8"
           }
         ]
       }

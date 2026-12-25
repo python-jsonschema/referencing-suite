@@ -7,8 +7,14 @@
         "foo": {
           "$id": "http://example.com/nested",
           "$defs": {
-            "inner": { "foo": "bar" }
+            "inner": {
+              "foo": "bar"
+            }
           }
+        },
+        "dot_segments": {
+          "$id": "http://example.com/a/b/../c/./d",
+          "dot": "internal"
         }
       }
     }
@@ -17,7 +23,9 @@
     {
       "base_uri": "http://example.com/nested",
       "ref": "#/$defs/inner",
-      "target": { "foo": "bar" }
+      "target": {
+        "foo": "bar"
+      }
     },
     {
       "base_uri": "http://example.com/",
@@ -25,8 +33,27 @@
       "target": {
         "$id": "http://example.com/nested",
         "$defs": {
-          "inner": { "foo": "bar" }
+          "inner": {
+            "foo": "bar"
+          }
         }
+      }
+    },
+    {
+      "ref": "http://example.com/a/c/d",
+      "target": {
+        "$id": "http://example.com/a/b/../c/./d",
+        "dot": "internal"
+      },
+      "why": {
+        "summary": "Resolving an identifier URI-reference applies remove_dot_segments even when it has a scheme.",
+        "specifications": [
+          {
+            "rfc": 3986,
+            "section": "5.2.2",
+            "link": "https://datatracker.ietf.org/doc/html/rfc3986#section-5.2.2"
+          }
+        ]
       }
     }
   ]
