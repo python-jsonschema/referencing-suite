@@ -6,12 +6,28 @@
         "id": { "type": "string" },
         "foo": { "bar": "baz" }
       }
-    }
+    },
+    "http://example.com/deps": {
+      "dependencies": {
+        "id": "http://example.com/wrong/",
+        "foo": { "bar": "baz" }
+      }
+    },
+    "http://example.com/sibling": { "doc": "root-sibling" },
+    "http://example.com/wrong/sibling": { "doc": "wrong-sibling" }
   },
   "tests": [
     {
       "ref": "http://example.com/#/properties/foo",
       "target": { "bar": "baz" }
+    },
+    {
+      "ref": "http://example.com/deps#/dependencies/foo",
+      "target": { "bar": "baz" },
+      "then": {
+        "ref": "sibling",
+        "target": { "doc": "root-sibling" }
+      }
     }
   ]
 }

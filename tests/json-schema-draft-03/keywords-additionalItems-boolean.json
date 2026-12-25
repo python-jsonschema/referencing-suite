@@ -12,6 +12,11 @@
     {
       "ref": "urn:example:foo",
       "target": { "id": "urn:example:foo" }
+    },
+    {
+      "base_uri": "http://example.com/",
+      "ref": "#/additionalItems",
+      "target": false
     }
   ]
 }

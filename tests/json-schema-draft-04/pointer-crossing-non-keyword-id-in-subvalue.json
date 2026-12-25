@@ -6,11 +6,21 @@
         "id": { "type": "string" },
         "foo": { "bar": "baz" }
       }
+    },
+    "http://example.com/deps": {
+      "dependencies": {
+        "id": ["bar"],
+        "foo": { "bar": "baz" }
+      }
     }
   },
   "tests": [
     {
       "ref": "http://example.com/#/definitions/foo",
+      "target": { "bar": "baz" }
+    },
+    {
+      "ref": "http://example.com/deps#/dependencies/foo",
       "target": { "bar": "baz" }
     }
   ]
