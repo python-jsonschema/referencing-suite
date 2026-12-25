@@ -19,7 +19,11 @@
         "a~1b": "literal-tilde-one",
         "a%2Fb": "literal-percent",
         "invalid~2escape": "should-not-match",
-        "trailing~": "should-not-match"
+        "trailing~": "should-not-match",
+        "~~0": "should-not-match",
+        "~~": "should-not-match",
+        "a~2b": "should-not-match",
+        "a%7E2b": "should-not-match"
       }
     }
   },
@@ -135,6 +139,61 @@
             "rfc": 6901,
             "section": "3",
             "link": "https://datatracker.ietf.org/doc/html/rfc6901#section-3"
+          }
+        ]
+      }
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/foo/~~0",
+      "error": true,
+      "why": {
+        "summary": "An unescaped ~ immediately before ~0 is invalid JSON Pointer syntax.",
+        "specifications": [
+          {
+            "rfc": 6901,
+            "section": "3",
+            "link": "https://datatracker.ietf.org/doc/html/rfc6901#section-3"
+          }
+        ]
+      }
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/foo/a%7E2b",
+      "error": true,
+      "why": {
+        "summary": "URI fragment percent-decoding occurs before JSON Pointer escape validation, so %7E2 becomes an invalid ~2 escape sequence.",
+        "specifications": [
+          {
+            "rfc": 6901,
+            "section": "3",
+            "link": "https://datatracker.ietf.org/doc/html/rfc6901#section-3"
+          },
+          {
+            "rfc": 6901,
+            "section": "6",
+            "link": "https://datatracker.ietf.org/doc/html/rfc6901#section-6"
+          }
+        ]
+      }
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/foo/trailing%7E",
+      "error": true,
+      "why": {
+        "summary": "URI fragment percent-decoding occurs before JSON Pointer escape validation, so a trailing %7E becomes an invalid trailing ~.",
+        "specifications": [
+          {
+            "rfc": 6901,
+            "section": "3",
+            "link": "https://datatracker.ietf.org/doc/html/rfc6901#section-3"
+          },
+          {
+            "rfc": 6901,
+            "section": "6",
+            "link": "https://datatracker.ietf.org/doc/html/rfc6901#section-6"
           }
         ]
       }

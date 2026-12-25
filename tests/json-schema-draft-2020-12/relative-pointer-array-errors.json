@@ -158,6 +158,21 @@
           }
         ]
       }
+    },
+    {
+      "base_uri": "http://example.com/foo",
+      "ref": "#/arr/%D9%A1",
+      "error": true,
+      "why": {
+        "summary": "Array indices consist only of ASCII digits, not non-ASCII Unicode digits.",
+        "specifications": [
+          {
+            "rfc": 6901,
+            "section": "4",
+            "link": "https://datatracker.ietf.org/doc/html/rfc6901#section-4"
+          }
+        ]
+      }
     }
   ]
 }
